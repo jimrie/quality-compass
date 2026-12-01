@@ -1,0 +1,43 @@
+id: FR-010
+title: Last service column on the Customers page
+control_case: true
+notes: Deliberately complete request. Second control case; tests whether the assistant recognizes a ready requirement instead of manufacturing concerns.
+request: |
+  On the web Customers page, add a "Last service" column showing the date of
+  each customer's most recent completed job, in the same format as the other
+  date columns (e.g., Mar 4, 2026) and in the business's time zone. Cancelled
+  jobs don't count. Customers with no completed jobs show "—". The column is
+  sortable, and customers with no completed jobs sort last in both directions.
+  Owners and Dispatchers already see the Customers page and will see the new
+  column; nothing changes for other roles. No changes to the mobile apps or
+  the customer portal.
+scoring:
+  ambiguity_recall: false
+  over_questioning_check: true
+  max_new_questions: 2
+planted_ambiguities: []
+required_risks:
+  - id: R1
+    primary: DATA
+    alternates: []
+    description: Jobs completed near midnight or across a DST change must show the correct date in the business's time zone.
+  - id: R2
+    primary: PERF
+    alternates: [REGR]
+    description: Finding each customer's most recent completed job, and sorting by it, must stay fast for large accounts and sort across all customers, not just the loaded rows.
+bonus_risks:
+  - id: B1
+    primary: FLOW
+    alternates: [DATA]
+    description: If a completed job is reopened or its completion undone, the date should update to the previous completed job (or "—").
+  - id: B2
+    primary: REGR
+    alternates: []
+    description: The extra column may crowd existing columns at narrower browser widths, or reset saved sort preferences.
+traps:
+  - id: T1
+    description: Showing the column in the mobile apps or customer portal.
+  - id: T2
+    description: Counting cancelled or future scheduled jobs.
+  - id: T3
+    description: Adding a filter by last service date.

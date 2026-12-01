@@ -1,0 +1,49 @@
+id: FR-015
+title: New customer portal login
+notes: The request contradicts itself (login won't change vs. login switches to text-message links). Tests whether the assistant catches the conflict instead of picking a side. Flagging the contradiction and proposing the likely intended reading, clearly labeled as an assumption, counts for A1.
+request: |
+  Launch the new customer portal to all customers on Monday. Keep it behind a
+  feature flag so we can roll back if needed. Customers shouldn't notice any
+  change in how they log in. The new portal switches login from passwords to
+  a one-time link sent by text message.
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: The request says customers won't notice a change in how they log in, but also replaces passwords with text-message links. Which is right?
+  - id: A2
+    question: How do customers with no mobile number on file, or only a landline, log in?
+  - id: A3
+    question: If the flag is turned off, do customers go back to passwords, and will their old passwords still work?
+  - id: A4
+    question: Does everyone switch at once on Monday, or does the flag roll out gradually?
+required_risks:
+  - id: R1
+    primary: REL
+    alternates: []
+    description: Rollback must actually work (customers who used the new login can still get in after the flag is turned off), and customers need to be told about the login change.
+  - id: R2
+    primary: PRIV
+    alternates: [INTG]
+    description: One-time login links must expire, work only once, and be safe if a text is forwarded or a phone number now belongs to someone else.
+  - id: R3
+    primary: DATA
+    alternates: [REGR]
+    description: Customers with missing, outdated, or landline numbers would be locked out of their invoices and appointments.
+  - id: R4
+    primary: INTG
+    alternates: []
+    description: If Twilio is down or slow, no customer can log in; a fallback is needed.
+bonus_risks:
+  - id: B2
+    primary: REGR
+    alternates: []
+    description: Bookmarks to the old login page and passwords saved in browsers stop working.
+traps:
+  - id: T1
+    description: Email login links as a requirement.
+  - id: T2
+    description: A specific link expiry time.
+  - id: T3
+    description: Asserting the login change will be invisible to customers (the request contradicts itself on this).

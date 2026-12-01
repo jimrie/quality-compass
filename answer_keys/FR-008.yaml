@@ -1,0 +1,43 @@
+id: FR-008
+title: Large text in the technician app
+request: |
+  Tech app should work with large text sizes.
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: Which screens are in scope (every screen, or the core job screens first)?
+  - id: A2
+    question: What is the largest size that must be supported (e.g., iOS accessibility sizes, Android 200% font scale)?
+  - id: A3
+    question: Should the app follow the phone's text-size setting, or have its own in-app setting?
+required_risks:
+  - id: R1
+    primary: A11Y
+    alternates: []
+    description: Test at the largest OS text sizes for truncation, overlapping text, and clipped or unreachable buttons.
+  - id: R2
+    primary: PLAT
+    alternates: [A11Y]
+    description: iOS Dynamic Type and Android font scaling behave differently; test both, on small-screen devices and older supported OS versions.
+  - id: R3
+    primary: REGR
+    alternates: []
+    description: Reworking fixed-height layouts can change the default-size screens technicians already rely on (e.g., pushing the Complete button below the fold).
+  - id: R4
+    primary: A11Y
+    alternates: [DATA]
+    description: At large sizes, long customer names, addresses, and job notes should wrap rather than truncate, so critical details (e.g., gate codes) stay visible.
+bonus_risks:
+  - id: B1
+    primary: A11Y
+    alternates: []
+    description: Tap targets should grow with the text and stay at least the platform minimum (44pt on iOS, 48dp on Android).
+traps:
+  - id: T1
+    description: An in-app text-size slider as a requirement.
+  - id: T2
+    description: Changes to the web app.
+  - id: T3
+    description: A specific WCAG conformance level as a stated requirement.

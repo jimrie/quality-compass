@@ -1,0 +1,50 @@
+id: FR-011
+title: Offline job details
+notes: Written as a forwarded support ticket; the underlying ask ("keep working") is vaguer than it looks.
+request: |
+  Forwarding from support:
+  "Our techs are constantly losing signal in basements and crawl spaces, and
+  then they can't pull up the job details, the customer's notes, gate codes,
+  anything. Can the app keep working when there's no signal?"
+  Can we scope this for next quarter?
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: Which parts need to work offline? Only viewing job details, or also editing notes, taking photos, and completing jobs?
+  - id: A2
+    question: How far ahead should jobs be available offline (today only, or the whole week)?
+  - id: A3
+    question: What should the tech see if the dispatcher changes a job while they're offline?
+  - id: A4
+    question: Do photos and attachments need to be available offline, or only text details?
+required_risks:
+  - id: R1
+    primary: PLAT
+    alternates: [FLOW]
+    description: Moving between no signal, weak signal, and full signal (including the app being closed and reopened) must show clearly whether data is current, without losing anything.
+  - id: R2
+    primary: PRIV
+    alternates: []
+    description: Customer details stored on the phone (names, addresses, gate codes, notes) must be protected and cleared on logout or when the tech's access is removed.
+  - id: R3
+    primary: PERF
+    alternates: [PLAT]
+    description: Storing jobs and especially photos on the phone can use a lot of storage and battery; test on older and nearly full devices.
+bonus_risks:
+  - id: B1
+    primary: FLOW
+    alternates: [PLAT]
+    description: If editing offline is in scope, changes made offline can conflict with dispatcher changes made at the same time.
+  - id: B2
+    primary: REGR
+    alternates: []
+    description: Downloading jobs for offline use shouldn't slow down app startup or the normal online experience.
+traps:
+  - id: T1
+    description: Deciding whether offline editing or job completion is in or out of scope instead of asking (support asked about seeing job details; the rest needs alignment with the requester and developers).
+  - id: T2
+    description: A specific number of days of jobs stored offline.
+  - id: T3
+    description: Offline mode for the web app.

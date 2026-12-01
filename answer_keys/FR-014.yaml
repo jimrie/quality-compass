@@ -1,0 +1,46 @@
+id: FR-014
+title: Merge duplicate customers
+request: |
+  We keep ending up with duplicate customers (same person entered twice with
+  slightly different spellings). Dispatchers need a way to merge them.
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: When the two records disagree (name spelling, address, phone), which details win?
+  - id: A2
+    question: Can a merge be undone?
+  - id: A3
+    question: Does the app need to find likely duplicates, or do dispatchers pick the two records themselves?
+  - id: A4
+    question: What happens when one or both records are linked to QuickBooks or have saved Stripe payment details?
+required_risks:
+  - id: R1
+    primary: DATA
+    alternates: []
+    description: All jobs, invoices, notes, photos, and payment history from both records must end up on the merged customer, with nothing lost or duplicated.
+  - id: R2
+    primary: INTG
+    alternates: [DATA]
+    description: Each record may have its own Stripe and QuickBooks link; merging can break saved payment methods or leave mismatched customers in QuickBooks.
+  - id: R3
+    primary: FLOW
+    alternates: []
+    description: A merge is hard to reverse; it needs a confirmation step and ideally a way to undo it or at least a record of what was merged.
+  - id: R4
+    primary: PRIV
+    alternates: [DATA]
+    description: Merging two different people who share a name would show one customer's jobs and invoices to the other in the customer portal.
+bonus_risks:
+  - id: B2
+    primary: PERM
+    alternates: []
+    description: Only roles that manage customers (Owner, Dispatcher) should be able to merge.
+traps:
+  - id: T1
+    description: Merging automatically without a person confirming.
+  - id: T2
+    description: Merging many records at once.
+  - id: T3
+    description: Preventing duplicates when customers are entered as part of this work. Suggesting it as a separate ticket is fine.
