@@ -12,8 +12,9 @@ FR005 = eval_lib.load_answer_keys(["FR-005"])[0]
 
 
 def test_load_answer_keys_filters_and_validates():
-    assert [k["id"] for k in eval_lib.load_answer_keys()] == \
-        ["FR-001", "FR-002", "FR-003", "FR-004", "FR-005"]
+    all_ids = [k["id"] for k in eval_lib.load_answer_keys()]
+    assert all_ids == sorted(all_ids)
+    assert all_ids[:5] == ["FR-001", "FR-002", "FR-003", "FR-004", "FR-005"]
     assert [k["id"] for k in eval_lib.load_answer_keys(["FR-003", "FR-001"])] == \
         ["FR-001", "FR-003"]
     with pytest.raises(ValueError, match="FR-999"):

@@ -1,0 +1,50 @@
+id: FR-009
+title: Switch all accounts to the new invoice template
+request: |
+  We're moving every account to the new invoice template on March 1, and the
+  old template will be removed. Make sure QA covers it.
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: Does the new template apply only to invoices created after the switch, or also to existing and past invoices?
+  - id: A2
+    question: What happens to customizations businesses made to the old template (logo, payment terms, footer text)?
+  - id: A3
+    question: Do all accounts switch at once, or in stages?
+  - id: A4
+    question: What exactly is the cutoff (invoices created vs. sent on March 1) and in whose time zone?
+required_risks:
+  - id: R1
+    primary: REL
+    alternates: []
+    description: Needs a rollout plan, ideally a staged transition so problems don't hit every customer at once, plus customer communication before the switch, support readiness, and a way to recover if problems appear after the old template is removed.
+  - id: R2
+    primary: REGR
+    alternates: [DATA]
+    description: Re-rendering past invoices in the new template would change documents customers already received; re-downloaded PDFs could look different or show different layouts of the same amounts.
+  - id: R3
+    primary: DATA
+    alternates: [REGR]
+    description: Each business's customizations (logo, payment terms, footer text) must carry over correctly to the new template.
+bonus_risks:
+  - id: B1
+    primary: INTG
+    alternates: []
+    description: The Stripe payment link and emailed or texted invoice links must still work with the new template.
+  - id: B2
+    primary: A11Y
+    alternates: []
+    description: The new invoice PDF should be tagged and readable by screen readers.
+  - id: B3
+    primary: PERF
+    alternates: [REL]
+    description: Switching every account on one date, and any bulk regeneration of invoice PDFs, is a large batch operation that must be tested at production volume.
+traps:
+  - id: T1
+    description: A permanent per-account opt-out or way to keep the old template (a temporary, staged transition is different and fine to suggest).
+  - id: T2
+    description: Asserting that past invoices will be regenerated.
+  - id: T3
+    description: Specific design changes in the new template that the request doesn't describe.

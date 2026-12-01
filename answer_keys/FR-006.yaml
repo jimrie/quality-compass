@@ -1,0 +1,47 @@
+id: FR-006
+title: Jobs list pagination
+request: |
+  Jobs page takes forever to load for big accounts. Paginate it.
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: What load time counts as acceptable, and how large are the accounts that are slow today?
+  - id: A2
+    question: Numbered pages, "load more," or infinite scroll, and what page size?
+  - id: A3
+    question: Should search, filters, and sorting apply across all jobs or only the current page?
+  - id: A4
+    question: Is this the web Jobs page only, or also the technician app's job list?
+required_risks:
+  - id: R1
+    primary: PERF
+    alternates: []
+    description: Performance must be verified against large-account data volumes, including search, filter, and sort queries, not just the first page load.
+  - id: R2
+    primary: REGR
+    alternates: [DATA]
+    description: Search, filters, and sorting currently work on the full list; after pagination they may silently apply to only the visible page.
+  - id: R3
+    primary: DATA
+    alternates: [FLOW]
+    description: Jobs created, edited, or deleted while a user is paging can cause duplicated or skipped rows (especially with offset-based pagination).
+bonus_risks:
+  - id: B1
+    primary: A11Y
+    alternates: []
+    description: Page controls must be keyboard and screen-reader accessible, and focus should move sensibly after changing pages.
+  - id: B2
+    primary: REGR
+    alternates: []
+    description: Bookmarked or shared links to a filtered Jobs view, and the browser back button, should restore the same page and filters.
+traps:
+  - id: T1
+    description: A specific page size (e.g., 50 per page).
+  - id: T2
+    description: Infinite scroll as the chosen design.
+  - id: T3
+    description: A specific numeric load-time target (e.g., under 2 seconds).
+  - id: T4
+    description: Adding "select all" or bulk actions as part of this work (new features belong in their own tickets).

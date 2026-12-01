@@ -14,8 +14,8 @@ The eval half is what makes this project distinctive. Features should be
 measurable, and claims about quality should be backed by eval results.
 
 ## Current status
-- **Done:** risk taxonomy, product overview, scoring rules, 5 answer keys
-  (FR-001 to FR-005) with a validator, prompt v1, the Phase 1 app (core
+- **Done:** risk taxonomy, product overview, scoring rules, 10 answer keys
+  (FR-001 to FR-010, reviewed by the project owner) with a validator, prompt v1, the Phase 1 app (core
   module, Streamlit UI with question-and-answer loop, sample mode), and the
   Phase 2 scripts (`run_eval.py`, `grade.py` with judge and `--human` modes,
   shared helpers in `eval_lib.py`). 27 passing tests.
@@ -33,10 +33,11 @@ measurable, and claims about quality should be backed by eval results.
    - Hand-grade the v1 outputs first; use those grades to measure how often the
      judge agrees with a human.
    - Iterate the prompt (v2, v3) and record results in a table.
-2. **More answer keys.** Grow to 15–20 requests. The validator flags categories
-   with fewer than 2 required risks: currently PERF, REGR, and REL (0 each) and
-   A11Y, PERM, and PLAT (1 each). Vary the writing style: terse one-liners,
-   rambling messages with the ask buried, and at least one more clean control case.
+2. **More answer keys.** Grow to 15–20 requests (10 so far). Every category now
+   has at least 2 required risks; PERF, PERM, PLAT, PRIV, INTG, and REL sit at
+   exactly 2. Keep varying the writing style (FR-006 and FR-008 are terse,
+   FR-007 rambling with an unrelated aside, FR-010 a second control case).
+   Draft keys go to the owner for review one request at a time, in chat.
 3. **Phase 3: feedback library.** Reviewers approve, edit, delete, or add items
    in the app. Corrections are saved and similar past examples are added to the
    prompt for new requests. The model is not retrained. Evaluate with and
@@ -65,7 +66,11 @@ measurable, and claims about quality should be backed by eval results.
 - Asking about a trap is fine; asserting it as a requirement is a violation.
 - Ambiguities and risks are scored separately, even when they overlap.
 - A risk matches if filed under its primary code or any listed alternate.
-- FR-005 is a clean control case: skip ambiguity recall, check for over-questioning.
+- FR-005 and FR-010 are clean control cases: skip ambiguity recall, check for over-questioning.
+- Owner's QA judgment from key review: new features suggested by a request
+  (e.g., bulk actions) belong in their own tickets, so asserting them is a trap;
+  unrelated asides should be split into a separate linked follow-up, not folded
+  in. Treat these as conventions for future answer keys.
 
 ## Architecture
 | Path | Purpose |

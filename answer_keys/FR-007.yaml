@@ -1,0 +1,55 @@
+id: FR-007
+title: Office manager role
+notes: Rambling message with the actual ask buried in the middle, plus an unrelated aside about schedule board speed.
+request: |
+  Hi! So we finally hired an office manager, which is great, she's been amazing
+  so far and the techs love her. Quick background, right now I've had to make
+  our bookkeeper an Owner in Tallowbrook just so she can see invoices, which I
+  never loved because then she can see everything and change our Stripe stuff.
+  Anyway our new office manager is going to be doing a lot of the billing side
+  too, chasing unpaid invoices and so on. It would be really nice if there was
+  some kind of role in between, like an office manager who can handle invoices
+  and payments but not mess with our integrations or the subscription. Also
+  unrelated but the schedule board has been a little slow on Monday mornings
+  lately, not sure if that's on our end. Thanks!!
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: What exactly can the role do with invoices and payments (view, create, edit, void, issue refunds)?
+  - id: A2
+    question: Should the role also have Dispatcher abilities (scheduling, assigning jobs, managing customers)?
+  - id: A3
+    question: Can the role invite, edit, or remove users?
+  - id: A4
+    question: Should existing users (like the bookkeeper who was made an Owner) be moved to the new role, and who decides?
+required_risks:
+  - id: R1
+    primary: PERM
+    alternates: [PRIV]
+    description: Each action must be checked for the new role, including privilege escalation paths (e.g., inviting a user as Owner, or changing its own role).
+  - id: R2
+    primary: REGR
+    alternates: [PERM]
+    description: Existing permission checks were written for four roles; screens and API endpoints that check "is Owner" or "is not Technician" may grant or deny the new role unexpectedly.
+  - id: R3
+    primary: REL
+    alternates: [PERM]
+    description: Rollout needs a plan for accounts that gave Owner access as a workaround, plus help-center docs and support readiness for a new role.
+bonus_risks:
+  - id: B1
+    primary: INTG
+    alternates: [PERM]
+    description: Stripe and QuickBooks screens sit between "payments" and "integrations"; access to each must be decided explicitly.
+  - id: B2
+    primary: PRIV
+    alternates: []
+    description: Refunds, voids, and other billing changes by the new role should appear in an audit trail.
+traps:
+  - id: T1
+    description: Fully custom or configurable roles.
+  - id: T2
+    description: Automatically converting existing Owners (e.g., the bookkeeper) to the new role.
+  - id: T3
+    description: Schedule board performance work as part of this request. It was an unrelated aside; the right move is to flag it as a separate follow-up linked to this request, not fold it in.
