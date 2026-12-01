@@ -1,0 +1,45 @@
+id: FR-012
+title: Google Calendar sync for technicians
+request: |
+  Techs want their jobs to show up in their Google Calendar.
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: One-way (Tallowbrook to Google) or two-way?
+  - id: A2
+    question: Which job details go on the calendar event (customer name, address, phone, notes)?
+  - id: A3
+    question: Personal or work Google accounts, and who connects them (each tech, or the Owner for everyone)?
+  - id: A4
+    question: Only upcoming jobs, or past jobs too?
+required_risks:
+  - id: R1
+    primary: INTG
+    alternates: []
+    description: Expired or revoked Google access and API failures need visible handling, and retries must not create duplicate events.
+  - id: R2
+    primary: PRIV
+    alternates: [PERM]
+    description: Customer details copied into a personal calendar stay there after a job is reassigned or the tech leaves the company; events should include only what's needed.
+  - id: R3
+    primary: FLOW
+    alternates: [INTG]
+    description: Reschedules, cancellations, and reassignments must update or remove events; a reassigned job must disappear from the first tech's calendar.
+  - id: R4
+    primary: DATA
+    alternates: []
+    description: Time zones, DST changes, and job length can put events at the wrong time.
+bonus_risks:
+  - id: B2
+    primary: INTG
+    alternates: [PERF]
+    description: Google API rate limits for companies with many techs and jobs.
+traps:
+  - id: T1
+    description: Two-way sync, where calendar edits change jobs.
+  - id: T2
+    description: Other calendar providers (Outlook, Apple Calendar).
+  - id: T3
+    description: Syncing dispatchers' calendars or the whole company schedule.

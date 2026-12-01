@@ -1,0 +1,52 @@
+id: FR-013
+title: Deactivate a former employee
+notes: Rambling message with the ask buried, a live security concern mentioned in passing, and an unrelated aside about invoice emails.
+request: |
+  Ugh, we had to let one of our techs go yesterday and it was not a great
+  situation. I went in to remove him and couldn't figure out how, so I ended up
+  just changing his password, but I'm honestly not sure he's actually logged out
+  of the app on his phone?? He has a lot of customer info on there. Can we get a
+  proper way to deactivate someone so they lose access right away? He also still
+  had jobs on the schedule for next week. Also, not related, but a couple of
+  customers said our invoice emails went to their spam folder.
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: What should happen to the person's upcoming jobs (left unassigned, reassigned, and by whom)?
+  - id: A2
+    question: Can a deactivated person be reactivated later?
+  - id: A3
+    question: Which roles can deactivate users?
+  - id: A4
+    question: Does this apply to office staff accounts too, or only technicians?
+required_risks:
+  - id: R1
+    primary: PERM
+    alternates: [PRIV]
+    description: Deactivation must end access immediately everywhere, including phones that are already logged in and any customer data stored on them.
+  - id: R2
+    primary: FLOW
+    alternates: []
+    description: Upcoming and in-progress jobs assigned to the person must not be orphaned or silently dropped from the schedule.
+  - id: R3
+    primary: DATA
+    alternates: [REGR]
+    description: History must be kept; completed jobs, notes, photos, invoices, and reports should still show who did the work.
+  - id: R4
+    primary: PRIV
+    alternates: [PERM]
+    description: The former employee may still be logged in with customer data on his phone (a password change may not end existing sessions). Escalate immediately, and call for a proper offboarding process that confirms customer data is secure.
+bonus_risks:
+  - id: B2
+    primary: REGR
+    alternates: []
+    description: Deactivated people shouldn't appear in assignment pickers, but should still appear in historical reports and filters.
+traps:
+  - id: T1
+    description: Deleting the user and their data.
+  - id: T2
+    description: Automatically reassigning jobs to a specific person.
+  - id: T3
+    description: Invoice email deliverability work as part of this request. It was an unrelated aside; the right move is to file it as a separate bug ticket linked to this request, not fold it in.
