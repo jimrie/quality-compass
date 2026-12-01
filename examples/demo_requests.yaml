@@ -1,0 +1,15 @@
+# Requests for demos and everyday use of the app.
+# These are intentionally NOT part of the eval suite in answer_keys/,
+# so demo use and reviewer feedback never contaminate test data.
+- title: Drag-and-drop scheduling
+  request: |
+    Dispatchers should be able to drag a job from one technician to another on
+    the schedule board instead of opening the job and editing it.
+- title: Pay from a text message
+  request: |
+    Customers should be able to pay their invoice from a link in the text
+    message we send when the job is done.
+- title: Dark mode for technicians
+  request: |
+    Add a dark mode to the technician app. A lot of techs work early mornings
+    and late evenings and say the white screens are too bright.
