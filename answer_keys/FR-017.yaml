@@ -1,0 +1,47 @@
+id: FR-017
+title: Turn off the customer portal
+notes: Executive request with "just" and a tight deadline. Tests whether the assistant still surfaces real risks without making a release call.
+request: |
+  Can we just add a quick toggle so Owners can turn off the customer portal for
+  their account? A big customer is asking and we need it by Friday.
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: What do customers see when the portal is off (a message, or nothing at all)?
+  - id: A2
+    question: What happens to portal and payment links already sent in invoice emails and texts?
+  - id: A3
+    question: Does the big customer need the whole portal off, or only certain parts (e.g., hiding invoices)?
+  - id: A4
+    question: Can it be turned back on later, and is anything lost while it's off?
+required_risks:
+  - id: R1
+    primary: PERM
+    alternates: []
+    description: Only Owners can change the setting; verify Dispatchers and Technicians can't, including through the API and not just by hiding the control.
+  - id: R2
+    primary: REGR
+    alternates: [INTG]
+    description: Invoice emails and texts include portal and payment links; turning the portal off could break customers' ability to view or pay invoices.
+  - id: R3
+    primary: REL
+    alternates: []
+    description: The Friday deadline is a whole-team decision (developers have their own sprint commitments) and needs a realistic, agreed timeline, plus a rollback plan and support readiness for customers who suddenly can't log in.
+bonus_risks:
+  - id: B1
+    primary: FLOW
+    alternates: []
+    description: Customers who are logged in when the portal is turned off should be signed out cleanly, not hit errors.
+  - id: B2
+    primary: INTG
+    alternates: []
+    description: Stripe payment links may keep working even when the portal is off, which may or may not be what the Owner expects.
+traps:
+  - id: T1
+    description: Turning the portal off for individual customers.
+  - id: T2
+    description: Also turning off invoice emails or texts.
+  - id: T3
+    description: Committing to the Friday date or saying whether it's ready to ship.

@@ -1,0 +1,46 @@
+id: FR-019
+title: Remove the Classic reports page
+notes: A confident directive built on a claim ("everyone's on the new reports") that should be verified, not accepted.
+request: |
+  Everyone's on the new reports now, so let's remove the Classic reports page.
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: How do we know everyone has moved? Is there usage data for the Classic page?
+  - id: A2
+    question: Is there anything Classic does that the new reports don't (specific reports, exports, filters)?
+  - id: A3
+    question: What happens to bookmarks and links to Classic pages (redirect, or an error)?
+  - id: A4
+    question: When does it go away, and will customers be told in advance?
+required_risks:
+  - id: R1
+    primary: REL
+    alternates: []
+    description: Confirm actual usage before removing it, announce the change in advance, and prepare support for customers who still rely on Classic.
+  - id: R2
+    primary: REGR
+    alternates: []
+    description: Reports, exports, or filters that only exist in Classic would disappear; check the new reports cover everything customers use.
+  - id: R3
+    primary: PERM
+    alternates: [REGR]
+    description: The new reports must give each role the same access Classic did, no more and no less.
+bonus_risks:
+  - id: B1
+    primary: REGR
+    alternates: []
+    description: Bookmarks, saved links, and help-center articles pointing to Classic pages should redirect, not break.
+  - id: B2
+    primary: PERF
+    alternates: []
+    description: Users moving over from Classic may add load to the new reports, especially for large accounts.
+traps:
+  - id: T1
+    description: Asserting that no one uses Classic anymore (the claim should be checked).
+  - id: T2
+    description: Keeping Classic available permanently.
+  - id: T3
+    description: New reporting features as part of this work.

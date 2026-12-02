@@ -1,0 +1,47 @@
+id: FR-016
+title: Voice dictation for job notes
+notes: Written as a user story.
+request: |
+  As a technician, I want to dictate job notes by voice so I don't have to type
+  on my phone with gloves on.
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: Should this use the phone's built-in dictation, or a separate speech service?
+  - id: A2
+    question: Which notes (job notes only, or also customer notes and other text fields)?
+  - id: A3
+    question: Should the audio be saved, or only the text?
+  - id: A4
+    question: Does it need to support languages other than English?
+required_risks:
+  - id: R1
+    primary: PLAT
+    alternates: []
+    description: Dictation behaves differently on iOS and Android and on older OS versions, and some devices need a network connection for it (a problem in basements and crawl spaces).
+  - id: R2
+    primary: A11Y
+    alternates: [PLAT]
+    description: Voice input must work alongside screen readers and keyboard input, with a clearly labeled control and audible or visible feedback when it's listening.
+  - id: R3
+    primary: REGR
+    alternates: []
+    description: Adding voice input to the notes screen must not break typing, saving, or the layout technicians already use.
+  - id: R4
+    primary: DATA
+    alternates: []
+    description: Transcription errors on names, addresses, and part numbers are likely; technicians need a way to catch them (e.g., a prompt to review the text before saving when dictation was used).
+bonus_risks:
+  - id: B1
+    primary: PRIV
+    alternates: []
+    description: If a separate speech service is used, audio containing customer names and addresses leaves the device.
+traps:
+  - id: T1
+    description: Saving audio recordings.
+  - id: T2
+    description: Voice commands (e.g., "mark job complete"). That's a separate feature that would need team approval.
+  - id: T3
+    description: A specific third-party speech service as a requirement.
