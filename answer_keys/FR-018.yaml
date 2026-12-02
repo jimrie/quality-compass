@@ -1,0 +1,48 @@
+id: FR-018
+title: Live updates on the schedule board
+notes: A bug report that proposes its own fix. Tests whether the assistant separates the problem (freezing) from the proposed solution (live updates).
+request: |
+  The schedule board freezes for a few seconds every time someone saves a job,
+  especially on Monday mornings when all the dispatchers are on. Can we make
+  the board update live instead of reloading?
+scoring:
+  ambiguity_recall: true
+  over_questioning_check: false
+planted_ambiguities:
+  - id: A1
+    question: Is the goal to stop the freezing, to get live updates, or both? The cause of the freeze should be investigated by developers before choosing a fix.
+  - id: A2
+    question: How many dispatchers and jobs are on the board at the busiest times?
+  - id: A3
+    question: Which changes should appear live (new jobs, reassignments, status updates from technicians)?
+  - id: A4
+    question: Should dispatchers be told when someone else changes a job they're looking at?
+required_risks:
+  - id: R1
+    primary: PERF
+    alternates: []
+    description: Test with realistic peak load (many dispatchers, many jobs, frequent saves) to confirm the freeze is actually gone.
+  - id: R2
+    primary: PLAT
+    alternates: []
+    description: Browser tabs left open all day, laptops waking from sleep, and dropped connections must reconnect and catch up without showing stale jobs.
+  - id: R3
+    primary: FLOW
+    alternates: []
+    description: Two dispatchers changing the same job at once; one person's change shouldn't silently overwrite the other's.
+  - id: R4
+    primary: REGR
+    alternates: []
+    description: Incoming updates shouldn't reset a dispatcher's filters, scroll position, or a job they're in the middle of editing.
+bonus_risks:
+  - id: B2
+    primary: A11Y
+    alternates: []
+    description: Content changing on its own can confuse screen-reader users or move keyboard focus unexpectedly.
+traps:
+  - id: T1
+    description: Asserting that live updates will fix the freeze (the cause isn't known yet).
+  - id: T2
+    description: A specific technology (e.g., WebSockets) as a requirement.
+  - id: T3
+    description: Live updates in the technician app.

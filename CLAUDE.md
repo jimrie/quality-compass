@@ -14,8 +14,8 @@ The eval half is what makes this project distinctive. Features should be
 measurable, and claims about quality should be backed by eval results.
 
 ## Current status
-- **Done:** risk taxonomy, product overview, scoring rules, 15 answer keys
-  (FR-001 to FR-015, reviewed by the project owner) with a validator, prompt v1, the Phase 1 app (core
+- **Done:** risk taxonomy, product overview, scoring rules, 20 answer keys
+  (FR-001 to FR-020, reviewed by the project owner) with a validator, prompt v1, the Phase 1 app (core
   module, Streamlit UI with question-and-answer loop, sample mode), and the
   Phase 2 scripts (`run_eval.py`, `grade.py` with judge and `--human` modes,
   shared helpers in `eval_lib.py`). 27 passing tests.
@@ -33,11 +33,12 @@ measurable, and claims about quality should be backed by eval results.
    - Hand-grade the v1 outputs first; use those grades to measure how often the
      judge agrees with a human.
    - Iterate the prompt (v2, v3) and record results in a table.
-2. **More answer keys.** Grow to 15–20 requests (15 so far). Every category has
-   at least 3 required risks; DATA is over-represented (13), so favor other
-   categories next. Styles so far: terse (FR-006, 008, 012), rambling with an
-   unrelated aside (FR-007, 013), forwarded support ticket (FR-011),
-   self-contradicting (FR-015), clean control cases (FR-005, 010).
+2. **More answer keys.** Target of 20 reached. Every category has at least 4
+   required risks; DATA is over-represented (14). Styles: terse (FR-006, 008,
+   012), rambling with an unrelated aside (FR-007, 013), forwarded support
+   ticket (FR-011), self-contradicting (FR-015), user story (FR-016), exec
+   request with a deadline (FR-017), bug report proposing its own fix (FR-018),
+   unverified claim (FR-019), clean control cases (FR-005, 010, 020).
    Draft keys go to the owner for review one request at a time, in chat.
 3. **Phase 3: feedback library.** Reviewers approve, edit, delete, or add items
    in the app. Corrections are saved and similar past examples are added to the
@@ -75,6 +76,9 @@ measurable, and claims about quality should be backed by eval results.
   immediately. Contradictions get flagged, ideally with the likely intended
   reading, before any work starts. Scope that needs alignment with the
   requester and developers should be asked about, not decided either way.
+  Deadlines are whole-team decisions, not QA's alone. Root causes are for
+  developers to investigate; QA flags that a proposed fix may not match the
+  problem.
   Treat these as conventions for future answer keys.
 
 ## Architecture

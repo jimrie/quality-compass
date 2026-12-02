@@ -1,0 +1,41 @@
+id: FR-020
+title: Keep the screen awake during a job
+control_case: true
+notes: Deliberately complete request. Third control case; battery use is explicitly accepted, so asking about it is redundant.
+request: |
+  In the iOS and Android technician apps, keep the phone screen from turning
+  off while the Job details screen is open and the job's status is In
+  progress. Normal screen timeout resumes as soon as the technician leaves
+  that screen, the job is no longer In progress, or the app goes to the
+  background. There's no setting to turn this off. No changes to other screens
+  or the web app. The business has accepted the extra battery use.
+scoring:
+  ambiguity_recall: false
+  over_questioning_check: true
+  max_new_questions: 2
+planted_ambiguities: []
+required_risks:
+  - id: R1
+    primary: PLAT
+    alternates: []
+    description: iOS and Android handle keeping the screen on differently; verify normal timeout resumes on every exit path (back button, home, app switcher, lock button, incoming call, app closed by the OS).
+  - id: R2
+    primary: FLOW
+    alternates: [PLAT]
+    description: If the job's status changes while the screen is open (completed, reassigned, or changed by a dispatcher), normal timeout must resume without the technician leaving the screen.
+bonus_risks:
+  - id: B1
+    primary: PLAT
+    alternates: []
+    description: Low Power Mode, battery saver, or device management settings may override the app's request to keep the screen on.
+  - id: B2
+    primary: REGR
+    alternates: []
+    description: Other screens in the app must still turn off normally.
+traps:
+  - id: T1
+    description: A setting to turn the feature off.
+  - id: T2
+    description: Keeping the screen awake on other screens.
+  - id: T3
+    description: Changes to the web app.
